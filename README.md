@@ -1,75 +1,37 @@
-# React + TypeScript + Vite
+# Trải Bài Tarot (Tarot Spread Component)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Framer Motion](https://img.shields.io/badge/Framer_Motion-black?style=for-the-badge&logo=framer&logoColor=blue)](https://www.framer.com/motion/)
 
-Currently, two official plugins are available:
+Dự án này là một React component mô phỏng giao diện trải bài Tarot. Mục tiêu chính là xây dựng một UI có tính tương tác cao, tập trung vào việc tối ưu hóa các hiệu ứng chuyển động (animation) để đảm bảo trải nghiệm mượt mà, không bị giật lag khi người dùng thao tác.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tính năng chính
 
-## React Compiler
+*   **Hiệu ứng xòe bài (Fan Spread):** Các lá bài được sắp xếp thành hình vòng cung thông qua việc tính toán tọa độ và góc xoay tự động dựa trên tổng số lá bài.
+*   **Tương tác lướt (Smooth Hover):** Phản hồi ngay lập tức khi người dùng đưa chuột qua lại giữa các lá bài nhờ việc cấu hình Spring Physics.
+*   **Rút bài (Shared Layout Animation):** Chuyển động mượt mà từ bộ bài chung lên vị trí ô chứa (slot) đã chọn.
+*   **Tự động sắp xếp (Auto-Reflow):** Khi một lá bài được rút khỏi bộ, các lá còn lại tự động tính toán lại vị trí và dịch chuyển để lấp đầy khoảng trống.
+*   **Chức năng gom bài (Reset):** Khôi phục trạng thái ban đầu của toàn bộ component một cách đồng bộ.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Công nghệ sử dụng
 
-## Expanding the ESLint configuration
+*   **[React (TSX)](https://react.dev/):** Xây dựng cấu trúc component và quản lý state.
+*   **[Tailwind CSS](https://tailwindcss.com/):** Hỗ trợ việc thiết kế giao diện (styling) nhanh chóng.
+*   **[Framer Motion](https://www.framer.com/motion/):** Xử lý toàn bộ logic animation, bao gồm layout transition và hover states.
+*   **[Lucide React](https://lucide.dev/):** Hiển thị các icon tĩnh.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Cài đặt và sử dụng
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+1. **Clone repository:**
+   ```bash
+   git clone https://github.com/dgeniust/card-spread-tarot.git
+   cd card-spread-tarot
+2. **Install:**
+   ```bash
+   npm i
+3. **Run:**
+   ```bash
+   npm run dev
+   http://localhost:5173
